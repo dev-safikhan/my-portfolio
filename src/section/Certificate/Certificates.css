@@ -1,0 +1,519 @@
+/* ==========================================================================
+   1. LAYOUT CONTEXT & MATRIX GRID Setup
+   ========================================================================== */
+.cert-container {
+  position: relative;
+  background-color: #030712; /* Deep Space Black */
+  padding: 130px 4%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Atmospheric Glow Effects */
+.cert-bg-glow {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: 1;
+}
+.cert-light-left {
+  background: #a855f7;
+  top: 15%;
+  left: -10%;
+}
+.cert-light-right {
+  background: #06b6d4;
+  bottom: 10%;
+  right: -10%;
+}
+
+.cert-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Typography Titles Styling */
+.cert-section-header {
+  text-align: center;
+  margin-bottom: 75px;
+}
+
+.cert-mini-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #06b6d4;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  display: inline-block;
+  margin-bottom: 12px;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  padding: 6px 16px;
+  border-radius: 100px;
+}
+
+.cert-main-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #fff;
+  margin: 0;
+}
+
+.cert-gradient-text {
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cert-header-line {
+  width: 45px;
+  height: 4px;
+  background: #06b6d4;
+  margin: 18px auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+}
+
+.cert-section-desc {
+  font-size: 1.05rem;
+  color: #9ca3af;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. STYLISH PROFESSIONAL CARDS DETAILED LAYOUT
+   ========================================================================== */
+.cert-display-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.cert-premium-card {
+  background: rgba(17, 24, 39, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-premium-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Image Frame 16:9 Aspect Configurations */
+.cert-image-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.8 / 1;
+  background: #0b0f19;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.cert-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-premium-card:hover .cert-thumbnail {
+  transform: scale(1.06);
+}
+
+/* Advanced Shimmer Blur Overlay on Card Hover */
+.cert-overlay-blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cert-premium-card:hover .cert-overlay-blur {
+  opacity: 1;
+}
+
+.view-badge-text {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 100px;
+  transform: translateY(10px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-premium-card:hover .view-badge-text {
+  transform: translateY(0);
+}
+
+/* Details and Tags */
+.cert-details-box {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.cert-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cert-issuer-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a855f7;
+}
+
+.cert-date-tag {
+  font-size: 0.82rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.cert-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.3px;
+}
+
+/* Footer Mechanics */
+.cert-card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cert-tech-badge {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-badge-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.cert-action-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.cert-action-arrow svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.cert-premium-card:hover .cert-action-arrow {
+  background: #06b6d4;
+  color: #030712;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.cert-premium-card:hover .cert-action-arrow svg {
+  transform: translate(1px, -1px);
+}
+
+/* ==========================================================================
+   3. HIGH-END LIGHTBOX EXPAND MODAL VIEW 
+   ========================================================================== */
+.cert-lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop-blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.modal-content-container {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  width: 100%;
+  background: #0b0f19;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.9);
+  animation: modalScaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleUp {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.25s ease;
+}
+
+.modal-close-btn:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.modal-graphic-wrapper {
+  width: 100%;
+  background: #030712;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.modal-full-img {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain; /* Pure Full view visibility */
+  border-radius: 14px;
+}
+
+.modal-caption-banner {
+  background: rgba(17, 24, 39, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 24px 32px;
+}
+
+.modal-caption-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.modal-caption-subtitle {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* ==========================================================================
+   ONLY RESPONSIVE MEDIA QUERIES (Tablet & Mobile)
+   ========================================================================== */
+
+/* 1. TABLET RESPONSIVE (Max Width: 1024px) */
+@media (max-width: 1024px) {
+  .experience-container {
+    padding: 60px 4%;
+  }
+
+  .exp-main-title {
+    font-size: 2.2rem;
+  }
+
+  .projects-grid {
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   FIXED MOBILE SLIDER ENGINE (Max Width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  
+  /* 1. SECTION & HEADER COMPRESSION */
+  .cert-container {
+    padding: 35px 0 !important;
+  }
+
+  .cert-content-wrapper {
+    padding: 0 !important;
+  }
+
+  .cert-section-header {
+    margin-bottom: 20px !important;
+    padding: 0 20px !important;
+  }
+
+  .cert-main-title {
+    font-size: 1.8rem !important;
+  }
+
+  .cert-section-desc {
+    font-size: 0.85rem !important;
+  }
+
+  /* 2. PURE HORIZONTAL SLIDER CONTAINER */
+  .cert-display-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; /* STRICTLY 1 ROW ONLY */
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px !important;
+    padding: 10px 20px 25px 20px !important; /* Outer shadow space */
+    margin: 0 !important;
+  }
+
+  /* Hide Scrollbar */
+  .cert-display-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  .cert-display-grid {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  /* 3. CARD SIZING FIX (Stops Squeezing into 2 columns) */
+  .cert-premium-card {
+    flex: 0 0 85% !important; /* TAKES 85% SCREEN WIDTH */
+    min-width: 85% !important; /* CRITICAL FIX: Stops squeezing */
+    max-width: 85% !important;
+    scroll-snap-align: center !important;
+    border-radius: 18px !important;
+    transform: none !important;
+  }
+
+  .cert-image-window {
+    aspect-ratio: 16 / 9 !important; /* Proper Certificate Banner Ratio */
+  }
+
+  /* 4. TEXT & LAYOUT FIXES INSIDE CARD */
+  .cert-details-box {
+    padding: 16px !important;
+  }
+
+  .cert-meta-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 8px !important;
+  }
+
+  .cert-issuer-tag {
+    font-size: 0.8rem !important;
+  }
+
+  .cert-date-tag {
+    font-size: 0.75rem !important;
+  }
+
+  /* Fix Title Text Stretch */
+  .cert-card-title {
+    font-size: 1.05rem !important;
+    line-height: 1.4 !important;
+    margin: 0 0 14px 0 !important;
+    height: auto !important;
+    word-break: break-word !important;
+  }
+
+  .cert-tech-badge {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .cert-action-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Mobile Lightbox Popup Scaling */
+  .modal-content-container {
+    width: 92% !important;
+    border-radius: 16px !important;
+  }
+
+  .modal-caption-banner {
+    padding: 14px 18px !important;
+  }
+
+  .modal-caption-title {
+    font-size: 1rem !important;
+  }
+}
+@media (max-width: 380px) {
+  .project-highlight-card {
+    flex: 0 0 88% !important;
+    max-width: 88% !important;
+  }
+
+  .exp-main-title {
+    font-size: 1.5rem;
+  }
+
+  .exp-role {
+    font-size: 1rem;
+  }
+}

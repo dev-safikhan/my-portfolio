@@ -1,0 +1,443 @@
+/* ==========================================================================
+   1. CORE CONTAINER & CINEMATIC BACKGROUND
+   ========================================================================== */
+.skills-container {
+  position: relative;
+  background-color: #030712; /* Deep Obsidian Space Black */
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 140px 4%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+/* Cybernetic Laser Grid Overlay */
+.skills-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating Hyper-Glow Nebulas */
+.skills-blur-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(160px);
+  pointer-events: none;
+  opacity: 0.25;
+  z-index: 1;
+  animation: nebulaPulse 8s infinite alternate ease-in-out;
+}
+.light-left {
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+}
+.light-right {
+  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+  bottom: -10%;
+  right: -5%;
+  animation-delay: -4s;
+}
+
+@keyframes nebulaPulse {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.2; }
+  100% { transform: scale(1.15) translate(30px, -20px); opacity: 0.3; }
+}
+
+.skills-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   2. TYPOGRAPHY & HEADER ANIMATIONS
+   ========================================================================== */
+.skills-section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.skills-mini-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  display: inline-block;
+  margin-bottom: 12px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  padding: 6px 16px;
+  border-radius: 100px;
+}
+
+.skills-main-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #fff;
+  margin: 0;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #6366f1 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 4s linear infinite;
+}
+
+@keyframes textShine {
+  to { background-position: 200% center; }
+}
+
+.skills-header-line {
+  width: 40px;
+  height: 4px;
+  background: #a855f7;
+  margin: 20px auto;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #a855f7;
+}
+
+.skills-section-desc {
+  font-size: 1.1rem;
+  color: #9ca3af;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   3. MODERN SYMMETRIC DASHBOARD CARDS (3D REFRACATION)
+   ========================================================================== */
+.skills-display-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  perspective: 1000px; /* Prepares environment for sublte 3D hover */
+}
+
+.skills-dashboard-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.6) 0%, rgba(11, 15, 25, 0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 45px;
+  border-radius: 28px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* Glass Refraction Top Highlight and Radial Light Follower Effect */
+.skills-dashboard-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-1deg);
+  border-color: rgba(168, 85, 247, 0.35);
+  box-shadow: 
+    0 40px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 40px -10px rgba(168, 85, 247, 0.15);
+}
+
+/* Neon Top Accent Line Tracing */
+.card-top-indicator {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #a855f7, #6366f1, transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, left 0.5s ease;
+}
+.skills-dashboard-card:hover .card-top-indicator {
+  opacity: 1;
+  left: 15px;
+  right: 15px;
+}
+
+.card-meta-info {
+  margin-bottom: 35px;
+}
+
+.category-main-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.category-sub-heading {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   4. HYPER-CREATIVE INTERACTIVE PILL BADGES
+   ========================================================================== */
+.skills-pills-flex-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.premium-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px 22px;
+  border-radius: 16px; /* High-end software capsule shape */
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+}
+
+/* Premium Shimmer Fill effect on Hover */
+.premium-skill-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.premium-skill-pill:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.premium-skill-pill:hover::before {
+  opacity: 1;
+}
+
+/* Micro Logo Engine & Hover Floating */
+.icon-wrapper-box {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.premium-skill-pill:hover .icon-wrapper-box {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.vector-brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Strict white color map filter correction for dark-themed mono assets */
+.vector-brand-logo-img[src*="express-original-mono.svg"] {
+  filter: invert(1) brightness(1);
+}
+
+.skill-title-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  letter-spacing: 0.2px;
+  transition: color 0.3s ease;
+}
+
+.premium-skill-pill:hover .skill-title-text {
+  color: #fff;
+}
+
+/* Dynamic Live Status Dots for Tech Command */
+.premium-skill-pill::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+.premium-skill-pill:hover::after {
+  background-color: #22c55e; /* Green flashing matrix active dot */
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* ==========================================================================
+   ULTRA-COMPACT MOBILE HORIZONTAL SLIDER & FLEX-BADGES
+   ========================================================================== */
+
+/* Tablet Optimization (Max Width: 1024px) */
+@media (max-width: 1024px) {
+  .skills-container {
+    padding: 60px 4%;
+  }
+
+  .skills-section-header {
+    margin-bottom: 40px;
+  }
+
+  .skills-main-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Mobile Devices: Convert Cards Grid to Horizontal Touch Slider */
+@media (max-width: 768px) {
+  .skills-container {
+    padding: 40px 0; /* Vertical space completely reduced */
+  }
+
+  .skills-content-wrapper {
+    padding: 0;
+  }
+
+  /* Header Scale Down */
+  .skills-section-header {
+    margin-bottom: 24px;
+    padding: 0 16px;
+  }
+
+  .skills-mini-tag {
+    font-size: 0.68rem;
+    padding: 4px 12px;
+    margin-bottom: 8px;
+  }
+
+  .skills-main-title {
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+  }
+
+  .skills-header-line {
+    width: 30px;
+    height: 3px;
+    margin: 10px auto;
+  }
+
+  .skills-section-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. HORIZONTAL SWIPE CAROUSEL (Snap Scroll Engine)
+     ------------------------------------------------------------------------ */
+  .skills-display-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px !important;
+    padding: 10px 20px 20px 20px !important; /* Outer glow space */
+    margin: 0 !important;
+    perspective: none !important;
+  }
+
+  /* Scrollbar Hide for Clean Cinematic Look */
+  .skills-display-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .skills-display-grid {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. CARD SIZING & SWIPE SNAP
+     ------------------------------------------------------------------------ */
+  .skills-dashboard-card {
+    flex: 0 0 85% !important; /* Card takes 85% screen width (next card peeks in) */
+    max-width: 85% !important;
+    scroll-snap-align: center !important;
+    padding: 22px 18px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7) !important;
+    transform: none !important; /* Disable 3D tilt on mobile for smoother scroll */
+  }
+
+  .skills-dashboard-card:hover {
+    transform: none !important;
+  }
+
+  .card-meta-info {
+    margin-bottom: 18px !important;
+  }
+
+  .category-main-heading {
+    font-size: 1.2rem !important;
+  }
+
+  .category-sub-heading {
+    font-size: 0.78rem !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. COMPACT SKILL BADGES (Prevents Height Extension)
+     ------------------------------------------------------------------------ */
+  .skills-pills-flex-box {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .premium-skill-pill {
+    width: auto !important; /* FIX: Removes full-width stretch */
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .icon-wrapper-box {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .skill-title-text {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+  }
+
+  .premium-skill-pill::after {
+    display: none; /* Hide status dots on small pills for clean layout */
+  }
+}
+
+/* Extra Small Mobile (Max Width: 380px) */
+@media (max-width: 380px) {
+  .skills-dashboard-card {
+    flex: 0 0 88% !important;
+    max-width: 88% !important;
+    padding: 18px 14px !important;
+  }
+
+  .skills-main-title {
+    font-size: 1.55rem;
+  }
+}

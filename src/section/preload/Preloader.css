@@ -1,0 +1,99 @@
+/* ==========================================================================
+   REACT PRELOADER CINEMATIC TRANSITION
+   ========================================================================== */
+
+/* Preloader Screen Overlay */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #030712; /* Deep Dark Theme */
+  z-index: 999999; /* Always on top */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Smooth Slide-Up Curve */
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+}
+
+/* Slide Up & Fade Out Trigger State */
+.preloader-overlay.loaded {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Glowing Logo Branding */
+.preloader-brand {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -1.5px;
+  animation: logoGlowReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Loading Progress Bar */
+.preloader-bar-container {
+  width: 130px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #a855f7, #06b6d4);
+  border-radius: 10px;
+  animation: lineSlide 1.2s infinite cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Keyframes Animations */
+@keyframes logoGlowReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes lineSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Responsive Scaling for Mobile Screens */
+@media (max-width: 768px) {
+  .preloader-brand {
+    font-size: 2rem;
+  }
+  .preloader-bar-container {
+    width: 90px;
+  }
+}

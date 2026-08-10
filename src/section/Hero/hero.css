@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Reset and Layout Variables */
+:root {
+  --bg-dark: #030712;
+  --panel-bg: rgba(17, 24, 39, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --primary-glow: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  --accent-cyan: #06b6d4;
+  --font-premium: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hero-container {
+  position: relative;
+  background-color: var(--bg-dark);
+  font-family: var(--font-premium);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 80px 4%;
+}
+
+/* Ambient Cinematic Lighting Orbs */
+.bg-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.18;
+  z-index: 1;
+  pointer-events: none;
+}
+.sphere-1 {
+  width: 500px;
+  height: 500px;
+  background: #6366f1;
+  top: -10%;
+  right: 10%;
+}
+.sphere-2 {
+  width: 450px;
+  height: 450px;
+  background: #ec4899;
+  bottom: -5%;
+  left: 5%;
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1300px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Left Section Styles */
+.hero-left-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+}
+
+.status-dot-pulse {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: pulseGrid 2s infinite;
+}
+
+@keyframes pulseGrid {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.status-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #38bdf8;
+}
+
+.hero-main-title {
+  font-size: 3.8rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin: 0 0 16px 0;
+}
+
+.brand-gradient {
+  background: var(--primary-glow);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub-headline {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+  color: #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.highlight-text-effect {
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+.highlight-text-effect::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 6px;
+  background: rgba(99, 102, 241, 0.3);
+  z-index: -1;
+}
+
+.hero-paragraph {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 40px;
+}
+
+/* Call To Actions Styles */
+.hero-action-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.action-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary-glow);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.4);
+}
+
+.action-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(168, 85, 247, 0.5);
+}
+
+.arrow-icon {
+  transition: transform 0.2s ease;
+}
+.action-btn-primary:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.action-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.action-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Right Section Showcase Styles */
+.hero-right-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-showcase-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 0.95;
+}
+
+.ambient-rim-light {
+  position: absolute;
+  inset: -2px;
+  background: var(--primary-glow);
+  border-radius: 32px;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+.portfolio-image-holder {
+  position: absolute;
+  inset: 3px;
+  background: #0b0f19;
+  border-radius: 29px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.refined-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.avatar-showcase-wrapper:hover .refined-profile-img {
+  transform: scale(1.03);
+}
+
+/* High Quality Floating Cards Structure */
+.floating-ui-card {
+  position: absolute;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 3;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+}
+
+.tech-stack-card {
+  top: 15%;
+  left: -20%;
+}
+
+.spinning-react-logo {
+  animation: rotateReact 12s linear infinite;
+}
+
+@keyframes rotateReact {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.performance-card {
+  bottom: 12%;
+  right: -15%;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.meta-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================
+   ULTRA-CLEAN MOBILE RESPONSIVE STYLES 
+   ========================================== */
+
+/* Tablet & Small Laptops (Max Width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-container {
+    padding: 100px 5% 60px 5%;
+    min-height: auto;
+  }
+
+  .hero-content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .hero-left-block {
+    align-items: center;
+  }
+
+  .hero-main-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-sub-headline {
+    font-size: 1.6rem;
+  }
+
+  .hero-paragraph {
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .tech-stack-card {
+    left: -2%;
+  }
+
+  .performance-card {
+    right: -2%;
+  }
+}
+
+/* Mobile Devices (Max Width: 768px) */
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 90px 16px 50px 16px;
+  }
+
+  .hero-content-wrapper {
+    gap: 36px;
+  }
+
+  /* Status Badge Adjustments */
+  .status-badge {
+    padding: 6px 12px;
+    margin-bottom: 20px;
+  }
+
+  .status-text {
+    font-size: 0.78rem;
+  }
+
+  /* Typography Scale Down for Clean Layout */
+  .hero-main-title {
+    font-size: 2.2rem;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .hero-sub-headline {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+
+  .highlight-text-effect::after {
+    height: 4px;
+    bottom: 2px;
+  }
+
+  .hero-paragraph {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  /* Buttons Optimization */
+  .hero-action-buttons {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .action-btn-primary,
+  .action-btn-secondary {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+    flex: 1;
+    max-width: 170px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Image Container & Avatar Sizing */
+  .avatar-showcase-wrapper {
+    max-width: 290px;
+    margin: 0 auto;
+    aspect-ratio: 0.92;
+  }
+
+  .ambient-rim-light {
+    border-radius: 24px;
+  }
+
+  .portfolio-image-holder {
+    border-radius: 22px;
+  }
+
+  /* Floating UI Cards - Overlap Solution */
+  .floating-ui-card {
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Card 1: Top Right (Face visibility restore) */
+  .tech-stack-card {
+    top: -12px;
+    left: auto;
+    right: -10px;
+  }
+
+  /* Card 2: Bottom Left */
+  .performance-card {
+    bottom: -12px;
+    right: auto;
+    left: -10px;
+  }
+
+  .spinning-react-logo, 
+  .floating-ui-card svg,
+  .floating-ui-card img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .meta-title {
+    font-size: 0.75rem;
+  }
+
+  .meta-sub {
+    font-size: 0.65rem;
+  }
+}
+
+/* Extra Small Screens (Max Width: 380px) */
+@media (max-width: 380px) {
+  .hero-main-title {
+    font-size: 1.9rem;
+  }
+
+  .hero-sub-headline {
+    font-size: 1.1rem;
+  }
+
+  .avatar-showcase-wrapper {
+    max-width: 250px;
+  }
+
+  .action-btn-primary,
+  .action-btn-secondary {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .tech-stack-card {
+    right: -5px;
+  }
+
+  .performance-card {
+    left: -5px;
+  }
+}

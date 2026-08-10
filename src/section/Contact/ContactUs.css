@@ -1,0 +1,532 @@
+/* Container Base */
+.contact-container {
+  position: relative;
+  background-color: #080711;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  padding: 70px 5%;
+  min-height: auto;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glowing Ambient Orbs */
+.contact-bg-glow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.glow-1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(168, 85, 247, 0.12);
+  top: 10%;
+  right: -5%;
+}
+
+.glow-2 {
+  width: 350px;
+  height: 350px;
+  background: rgba(236, 72, 153, 0.08);
+  bottom: 0%;
+  left: -5%;
+}
+
+.contact-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1150px;
+  width: 100%;
+}
+
+/* Header Section */
+.contact-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.contact-subtitle-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a855f7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.contact-main-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-underline {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  margin: 10px auto 0 auto;
+  border-radius: 10px;
+}
+
+.contact-description {
+  max-width: 580px;
+  margin: 14px auto 0 auto;
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Grid Layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Left Section Info Cards */
+.contact-left-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.info-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(15, 13, 29, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 18px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+}
+
+.contact-info-card:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  transform: translateX(4px);
+  background: rgba(22, 19, 43, 0.7);
+  box-shadow: 0 10px 25px -10px rgba(168, 85, 247, 0.15);
+}
+
+.info-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.purple-icon {
+  background: rgba(168, 85, 247, 0.12);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.cyan-icon {
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.green-icon {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 0.7rem;
+  color: #6b7280;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.info-val {
+  color: #f3f4f6;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 0;
+  text-decoration: none;
+}
+
+.info-val:hover {
+  color: #a855f7;
+}
+
+.status-green {
+  color: #4ade80 !important;
+}
+
+/* Social Buttons Section */
+.contact-socials {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-label {
+  font-size: 0.75rem;
+  color: #38bdf8;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+  background: rgba(168, 85, 247, 0.15);
+  color: #ffffff;
+  border-color: rgba(168, 85, 247, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Right Section - High Tech Form Container */
+.contact-right-form {
+  width: 100%;
+}
+
+.form-card-wrapper {
+  background: rgba(15, 13, 29, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.contact-glass-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  color: #d1d5db;
+  font-weight: 600;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-group input, 
+.form-group textarea {
+  width: 100%;
+  background: rgba(8, 7, 17, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.25 ease;
+  box-sizing: border-box;
+}
+
+.form-group input::placeholder, 
+.form-group textarea::placeholder {
+  color: #4b5563;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+/* Input Focus States */
+.form-group input:focus, 
+.form-group textarea:focus {
+  border-color: #a855f7;
+  background: rgba(12, 10, 26, 0.95);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* Glowing Submit Button */
+.contact-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  color: #ffffff;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 4px;
+  box-shadow: 0 8px 20px -5px rgba(168, 85, 247, 0.4);
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px -5px rgba(236, 72, 153, 0.5);
+  opacity: 0.95;
+}
+
+.btn-icon {
+  transition: transform 0.2s ease;
+}
+
+.contact-submit-btn:hover .btn-icon {
+  transform: translate(3px, -2px);
+}
+
+/* ==========================================================================
+   ULTRA-COMPACT RESPONSIVE MEDIA QUERIES (Contact Form Section)
+   ========================================================================== */
+
+/* 1. TABLET LAYOUT OPTIMIZATION (Max Width: 1024px) */
+@media (max-width: 1024px) {
+  .contact-container {
+    padding: 50px 4% !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr !important; /* Stack Left Info & Right Form */
+    gap: 30px !important;
+  }
+
+  .contact-header {
+    margin-bottom: 30px !important;
+  }
+
+  .contact-main-title {
+    font-size: 2.1rem !important;
+  }
+}
+
+/* 2. MOBILE & SMARTPHONE RESPONSIVE (Max Width: 768px) */
+@media (max-width: 768px) {
+  
+  /* Container Vertical Compression */
+  .contact-container {
+    padding: 35px 3% !important;
+  }
+
+  /* Compact Header Architecture */
+  .contact-header {
+    margin-bottom: 22px !important;
+  }
+
+  .contact-subtitle-badge {
+    font-size: 0.72rem !important;
+    letter-spacing: 1.5px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .contact-main-title {
+    font-size: 1.65rem !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  .title-underline {
+    width: 35px !important;
+    height: 2.5px !important;
+    margin-top: 8px !important;
+  }
+
+  .contact-description {
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+    margin-top: 10px !important;
+  }
+
+  /* Left Section (Info Cards) Mobile Compact Grid */
+  .contact-left-info {
+    gap: 14px !important;
+  }
+
+  .contact-info-title {
+    font-size: 1.05rem !important;
+  }
+
+  .info-cards-wrapper {
+    gap: 10px !important;
+  }
+
+  .contact-info-card {
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    gap: 12px !important;
+  }
+
+  .info-icon-box {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+  }
+
+  .info-icon-box svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .info-label {
+    font-size: 0.65rem !important;
+  }
+
+  .info-val {
+    font-size: 0.85rem !important;
+  }
+
+  /* Social Buttons Compact Wrapping */
+  .contact-socials {
+    margin-top: 4px !important;
+    gap: 8px !important;
+  }
+
+  .social-label {
+    font-size: 0.7rem !important;
+  }
+
+  .social-buttons {
+    gap: 8px !important;
+  }
+
+  .social-btn {
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+    border-radius: 6px !important;
+  }
+
+  /* Right Section (Form Card) Pixel Perfecting */
+  .form-card-wrapper {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .contact-glass-form {
+    gap: 12px !important;
+  }
+
+  /* Convert 2-column input row into single column on mobile */
+  .form-row-two {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .form-group label {
+    font-size: 0.78rem !important;
+  }
+
+  .form-group input {
+    padding: 10px 12px !important;
+    font-size: 0.85rem !important;
+    border-radius: 8px !important;
+  }
+
+  .form-group textarea {
+    padding: 10px 12px !important;
+    font-size: 0.85rem !important;
+    min-height: 90px !important; /* Reduces textarea drag length */
+    border-radius: 8px !important;
+  }
+
+  /* Glowing Touch Button */
+  .contact-submit-btn {
+    padding: 11px !important;
+    font-size: 0.88rem !important;
+    border-radius: 8px !important;
+    margin-top: 2px !important;
+  }
+}
+
+/* 3. EXTRA SMALL MOBILE SCREENS (Max Width: 380px) */
+@media (max-width: 380px) {
+  .contact-container {
+    padding: 28px 2% !important;
+  }
+
+  .contact-main-title {
+    font-size: 1.45rem !important;
+  }
+
+  .form-card-wrapper {
+    padding: 14px 12px !important;
+  }
+
+  .social-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,513 @@
+/* Base Container */
+.experience-container {
+  position: relative;
+  background-color: #080711;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  padding: 70px 5%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background Ambient Glows */
+.exp-bg-glow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.glow-top {
+  width: 450px;
+  height: 450px;
+  background: rgba(168, 85, 247, 0.1);
+  top: 5%;
+  left: -5%;
+}
+
+.glow-bottom {
+  width: 400px;
+  height: 400px;
+  background: rgba(56, 189, 248, 0.08);
+  bottom: 5%;
+  right: -5%;
+}
+
+.exp-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1150px;
+  width: 100%;
+}
+
+/* Header Section */
+.exp-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.exp-subtitle-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a855f7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.exp-main-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-underline {
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  margin: 10px auto 0 auto;
+  border-radius: 10px;
+}
+
+.exp-description {
+  max-width: 600px;
+  margin: 14px auto 0 auto;
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Timeline Wrapper */
+.experience-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.timeline-card {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 20px;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #a855f7;
+  border: 4px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 10px #a855f7;
+  flex-shrink: 0;
+}
+
+.marker-line {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.5) 0%, rgba(255, 255, 255, 0.05) 100%);
+  margin-top: 6px;
+}
+
+/* Card Styling */
+.exp-card-content {
+  background: rgba(15, 13, 29, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  backdrop-filter: blur(16px);
+  padding: 24px 28px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.exp-card-content:hover {
+  border-color: rgba(236, 72, 153, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -10px rgba(168, 85, 247, 0.2);
+}
+
+.exp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.exp-role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.exp-company {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.company-name {
+  color: #38bdf8;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.badge-type {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.exp-time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.exp-duration, .exp-location {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.exp-summary {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0 0 14px 0;
+}
+
+.exp-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 18px 0;
+  list-style: none;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #9ca3af;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.bullet-arrow {
+  color: #a855f7;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.exp-skills-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skill-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Featured Projects Section */
+.projects-built-section {
+  margin-top: 40px;
+}
+
+.sub-section-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+.sub-title-line {
+  flex-grow: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.project-highlight-card {
+  background: rgba(15, 13, 29, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.project-highlight-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(22, 19, 43, 0.7);
+  transform: translateY(-3px);
+}
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.proj-category {
+  font-size: 0.72rem;
+  color: #38bdf8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.proj-title {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  font-weight: 700;
+}
+
+.proj-desc {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
+}
+
+.proj-tech {
+  font-size: 0.78rem;
+  color: #a855f7;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   ONLY RESPONSIVE MEDIA QUERIES (Tablet & Mobile)
+   ========================================================================== */
+
+/* 1. TABLET RESPONSIVE (Max Width: 1024px) */
+@media (max-width: 1024px) {
+  .experience-container {
+    padding: 60px 4%;
+  }
+
+  .exp-main-title {
+    font-size: 2.2rem;
+  }
+
+  .projects-grid {
+    gap: 16px;
+  }
+}
+
+/* 2. MOBILE RESPONSIVE & HORIZONTAL SLIDER ENGINE (Max Width: 768px) */
+@media (max-width: 768px) {
+  /* Container & Section Height Reduction */
+  .experience-container {
+    padding: 40px 0; /* Padding tight kar di height kam karne ke liye */
+  }
+
+  .exp-content-wrapper {
+    padding: 0;
+  }
+
+  /* Header Optimization */
+  .exp-header {
+    margin-bottom: 24px;
+    padding: 0 16px;
+  }
+
+  .exp-subtitle-badge {
+    font-size: 0.68rem;
+    padding: 4px 12px;
+    margin-bottom: 6px;
+  }
+
+  .exp-main-title {
+    font-size: 1.7rem;
+  }
+
+  .title-underline {
+    width: 32px;
+    height: 3px;
+    margin: 10px auto;
+  }
+
+  .exp-description {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  /* Timeline Compression */
+  .experience-timeline {
+    padding: 0 16px;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .timeline-card {
+    gap: 12px;
+  }
+
+  .marker-dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 18px;
+  }
+
+  .exp-card-content {
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .exp-card-header {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .exp-role {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .exp-time-box {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 12px;
+    font-size: 0.76rem;
+  }
+
+  .exp-summary {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .highlight-item {
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+
+  .exp-skills-tags {
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .sub-section-title {
+    font-size: 1.1rem;
+    padding: 0 16px;
+    margin-bottom: 14px;
+  }
+
+  /* ------------------------------------------------------------------------
+     BOTTOM FEATURED PROJECTS HORIZONTAL TOUCH-SLIDER
+     ------------------------------------------------------------------------ */
+  .projects-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px !important;
+    padding: 6px 16px 20px 16px !important; /* Touch margin */
+    margin: 0 !important;
+  }
+
+  /* Scrollbar hide for sleek clean look */
+  .projects-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-grid {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Slider Card Item (85% Width lets 2nd card peek) */
+  .project-highlight-card {
+    flex: 0 0 85% !important;
+    max-width: 85% !important;
+    scroll-snap-align: center !important;
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+    background: rgba(13, 11, 26, 0.85) !important;
+  }
+
+  .proj-category {
+    font-size: 0.68rem;
+  }
+
+  .proj-title {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .proj-desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .proj-tech {
+    font-size: 0.74rem;
+    padding-top: 8px;
+  }
+}
+
+/* 3. EXTRA SMALL MOBILE (Max Width: 380px) */
+@media (max-width: 380px) {
+  .project-highlight-card {
+    flex: 0 0 88% !important;
+    max-width: 88% !important;
+  }
+
+  .exp-main-title {
+    font-size: 1.5rem;
+  }
+
+  .exp-role {
+    font-size: 1rem;
+  }
+}
