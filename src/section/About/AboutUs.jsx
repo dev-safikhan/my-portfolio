@@ -1,5 +1,6 @@
 
-import './aboutus.css';
+// Agar file ka naam AboutUs.css hai:
+import "./AboutUs.css";
 
 const AboutUs = () => {
   const coreSkills = [
