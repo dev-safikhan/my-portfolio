@@ -1,12 +1,12 @@
 import Header from "./pages/Header/Header";
 import Home from "./pages/Home";
 import MainFooter from "./pages/MainFooter";
-import MainPreload from "./pages/MainPreload";
+import Mainpreload from "./pages/Mainpreload";
 
 function App() {
   return (
     <div>
-      <MainPreload />
+      <Mainpreload />
       {/* Ab App.jsx direct MainHero ko render karega */}
       <Header />
       <Home />
