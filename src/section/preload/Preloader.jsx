@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import './Preloader.css'; // 👈 CRITICAL: CSS file yahan import honi chahiye!
 
 const Preloader = () => {
