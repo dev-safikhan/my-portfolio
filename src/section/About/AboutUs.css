@@ -3,7 +3,7 @@
   position: relative;
   background-color: #080711;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  padding: 50px 5%;
+  padding: 60px 5%;
   min-height: auto;
   overflow: hidden;
   display: flex;
@@ -38,7 +38,7 @@
 
 .about-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
 }
 
 .about-subtitle-badge {
@@ -52,7 +52,7 @@
 }
 
 .about-main-title {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   font-weight: 800;
   letter-spacing: -0.5px;
   color: #ffffff;
@@ -77,18 +77,18 @@
 .about-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 35px;
+  gap: 40px;
   align-items: center;
 }
 
 .about-left-block {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .bio-lead-text {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.4;
   color: #ffffff;
@@ -101,7 +101,7 @@
 }
 
 .bio-paragraph {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.6;
   color: #9ca3af;
   margin: 0;
@@ -113,20 +113,21 @@
 
 .emphasis-text {
   border-left: 3px solid #a855f7;
-  padding: 8px 12px;
+  padding: 10px 14px;
   font-style: italic;
   color: #cbd5e1;
   background: rgba(168, 85, 247, 0.05);
   border-radius: 0 8px 8px 0;
-  margin-top: 5px;
+  margin-top: 4px;
+  font-size: 0.92rem;
 }
 
-/* Bullet Points Visibility Fix */
+/* Bullet Points */
 .frontend-custom-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 8px 0;
+  margin: 6px 0;
 }
 
 .custom-list-item {
@@ -162,7 +163,7 @@
   background: rgba(15, 13, 29, 0.75);
   border: 1px solid rgba(168, 85, 247, 0.2);
   backdrop-filter: blur(16px);
-  padding: 22px;
+  padding: 24px;
   border-radius: 18px;
   box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
   transition: all 0.3s ease;
@@ -183,7 +184,7 @@
 }
 
 .skills-card-header h4 {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
@@ -198,7 +199,7 @@
 .skill-category-box {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .category-title {
@@ -227,30 +228,91 @@
 }
 
 /* ======================================================
-   ULTRA-COMPACT & MODERN SKILLS CARD (Mobile Fix)
+   RESPONSIVE OPTIMIZATION (TABLET & MOBILE)
    ====================================================== */
 
+@media (max-width: 1024px) {
+  .about-container {
+    padding: 40px 4%;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .about-right-block {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 768px) {
-  /* 1. Card Container Compression */
+  .about-container {
+    padding: 30px 16px;
+  }
+
+  .about-header {
+    margin-bottom: 24px;
+  }
+
+  .about-subtitle-badge {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  .about-main-title {
+    font-size: 1.8rem;
+    letter-spacing: -0.3px;
+  }
+
+  .about-left-block {
+    gap: 10px;
+  }
+
+  .bio-lead-text {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .bio-paragraph {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .emphasis-text {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .frontend-custom-list {
+    gap: 6px;
+    margin: 4px 0;
+  }
+
+  .custom-list-item {
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+
+  /* Compact Card & Sleek Pills Design for Mobile */
   .skills-card-wrapper {
-    padding: 14px 16px !important;
+    padding: 16px !important;
     border-radius: 14px !important;
     background: rgba(13, 11, 26, 0.85) !important;
     border: 1px solid rgba(168, 85, 247, 0.25) !important;
+    box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.4);
   }
 
-  /* 2. Compact Header */
   .skills-card-header {
     margin-bottom: 12px !important;
-    padding-bottom: 6px !important;
+    padding-bottom: 8px !important;
     gap: 8px !important;
   }
 
   .skills-card-header h4 {
-    font-size: 0.92rem !important;
+    font-size: 0.95rem !important;
   }
 
-  /* 3. Category Gaps Compression */
   .skills-sub-grid {
     gap: 12px !important;
   }
@@ -260,12 +322,12 @@
   }
 
   .category-title {
-    font-size: 0.68rem !important;
+    font-size: 0.7rem !important;
     letter-spacing: 0.8px !important;
     color: #38bdf8 !important;
   }
 
-  /* 4. Transform List to Modern Flex Pills (60% Height Reduction) */
+  /* Transform List to Modern Flex Pills to eliminate vertical length */
   .skill-list-items {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -274,7 +336,7 @@
 
   .skill-item {
     font-size: 0.78rem !important;
-    padding: 4px 10px !important;
+    padding: 5px 10px !important;
     background: rgba(255, 255, 255, 0.04) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 6px !important;
@@ -284,8 +346,27 @@
     font-weight: 500 !important;
   }
 
-  /* Arrows ko hide karke clean badge look dena */
+  /* Hide arrows on mobile for a clean modern tech-badge look */
   .skill-item .skill-bullet-arrow {
     display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-container {
+    padding: 24px 12px;
+  }
+  .about-main-title {
+    font-size: 1.6rem;
+  }
+  .bio-lead-text {
+    font-size: 0.98rem;
+  }
+  .skills-card-wrapper {
+    padding: 12px !important;
+  }
+  .skill-item {
+    font-size: 0.75rem !important;
+    padding: 4px 8px !important;
   }
 }
